@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="A little tree full of the moments that made the year.">
+  <title>Our year, all aglow</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="The Memory Tree home"><span class="brand-star">✳</span> THE MEMORY TREE</a>
+    <span class="header-note">A LITTLE YEAR-END MAGIC <span>✦</span></span>
+  </header>
+
+  <main class="scene">
+    <section class="intro" aria-labelledby="tree-title">
+      <p class="eyebrow"><span></span> A COLLECTION OF MOMENTS</p>
+      <h1 id="tree-title">Our year,<br><em>all aglow.</em></h1>
+      <p class="intro-copy" id="tree-subtitle">A little tree full of the moments that made the year.</p>
+      <div class="intro-divider"></div>
+      <p class="instruction"><span class="instruction-icon">✧</span><span>Every ornament has a story.<br><strong>Pick one to look a little closer.</strong></span></p>
+      <div class="memory-count"><span id="memory-count">00</span><div>MEMORIES<br><b>MADE THIS YEAR</b></div></div>
+    </section>
+
+    <section class="tree-section" aria-label="Christmas memory tree">
+      <div class="tree-halo" aria-hidden="true"></div>
+      <div class="tree-wrap" id="tree-wrap">
+        <svg class="tree-art" viewBox="0 0 600 760" role="img" aria-label="An illustrated evergreen Christmas tree">
+          <defs>
+            <linearGradient id="foliage" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#285b4c"/><stop offset=".48" stop-color="#17483c"/><stop offset="1" stop-color="#0a302c"/>
+            </linearGradient>
+            <linearGradient id="foliage-light" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#34705a"/><stop offset=".5" stop-color="#1b5040"/><stop offset="1" stop-color="#10372f"/>
+            </linearGradient>
+            <linearGradient id="trunk" x1="0" x2="1"><stop stop-color="#543e2f"/><stop offset=".5" stop-color="#8d6946"/><stop offset="1" stop-color="#4a372c"/></linearGradient>
+          </defs>
+          <ellipse cx="300" cy="708" rx="211" ry="17" fill="#060f1b" opacity=".45"/>
+          <path d="M274 627h52v73q-26 13-52 0z" fill="url(#trunk)"/>
+          <path d="M300 183C266 296 192 381 154 419l47-10C160 481 102 538 62 572l65-9C96 610 56 645 34 660q78 12 135-3l-20 23q88 8 151-12 63 20 151 12l-20-23q57 15 135 3c-22-15-62-50-93-97l65 9c-40-34-98-91-139-163l47 10c-38-38-112-123-146-236z" fill="url(#foliage)"/>
+          <path d="M300 104c-21 75-69 145-119 190l39-7c-29 48-69 89-99 114q59 3 98-12l-17 19q53 2 98-13 45 15 98 13l-17-19q39 15 98 12c-30-25-70-66-99-114l39 7c-50-45-98-115-119-190z" fill="url(#foliage-light)"/>
+          <path d="M300 105c-11 60-47 117-88 151l32-5c-19 31-45 57-68 75q64 1 124-25 60 26 124 25c-23-18-49-44-68-75l32 5c-41-34-77-91-88-151z" fill="#28664f"/>
+          <g fill="none" stroke="#83a987" stroke-linecap="round" opacity=".19">
+            <path d="M300 160v469M287 275l-56-34m82 34 56-34M288 367l-92-42m116 42 92-42M288 462l-130-51m154 51 130-51M286 562l-166-55m194 55 166-55"/>
+          </g>
+          <g class="light-strings" fill="none" stroke="#d7b978" stroke-width="1.5" opacity=".6">
+            <path d="M224 284q76 47 152 0M178 375q122 62 244 0M133 472q167 70 334 0M91 575q209 79 418 0"/>
+          </g>
+          <g class="fairy-lights" fill="#ffe2a0">
+            <circle cx="224" cy="284" r="3"/><circle cx="258" cy="298" r="3"/><circle cx="300" cy="306" r="3"/><circle cx="342" cy="298" r="3"/><circle cx="376" cy="284" r="3"/>
+            <circle cx="178" cy="375" r="3"/><circle cx="220" cy="393" r="3"/><circle cx="260" cy="403" r="3"/><circle cx="300" cy="407" r="3"/><circle cx="340" cy="403" r="3"/><circle cx="380" cy="393" r="3"/><circle cx="422" cy="375" r="3"/>
+            <circle cx="133" cy="472" r="3"/><circle cx="180" cy="490" r="3"/><circle cx="225" cy="503" r="3"/><circle cx="275" cy="509" r="3"/><circle cx="325" cy="509" r="3"/><circle cx="375" cy="503" r="3"/><circle cx="420" cy="490" r="3"/><circle cx="467" cy="472" r="3"/>
+            <circle cx="91" cy="575" r="3"/><circle cx="145" cy="594" r="3"/><circle cx="197" cy="607" r="3"/><circle cx="250" cy="615" r="3"/><circle cx="300" cy="618" r="3"/><circle cx="350" cy="615" r="3"/><circle cx="403" cy="607" r="3"/><circle cx="455" cy="594" r="3"/><circle cx="509" cy="575" r="3"/>
+          </g>
+        </svg>
+        <div id="ornaments" class="ornaments"></div>
+      </div>
+      <p class="tree-hint"><span>✧</span> SELECT AN ORNAMENT TO EXPLORE <span>✧</span></p>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="controls" aria-label="Scene controls">
+      <button type="button" class="control-toggle" id="snow-toggle" aria-pressed="true"><span>❄</span> Snow <i></i></button>
+      <span class="control-divider"></span>
+      <button type="button" class="control-toggle" id="lights-toggle" aria-pressed="true"><span>✦</span> Lights <i></i></button>
+      <span class="control-divider"></span>
+      <button type="button" class="tour-button" id="tour-button"><span>▷</span> Start tour</button>
+    </div>
+    <p class="footer-note">MADE FOR THE MOMENTS THAT MATTER <span>✳</span></p>
+  </div>
+  <p class="status" id="status" role="status"></p>
+
+  <dialog id="memory-dialog" aria-labelledby="modal-title" aria-describedby="modal-caption">
+    <div class="modal-card">
+      <button type="button" class="close-button" id="close-modal" aria-label="Close memory">×</button>
+      <div class="modal-image-wrap"><img id="modal-image" alt=""></div>
+      <div class="modal-content">
+        <p class="eyebrow modal-date" id="modal-date"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-caption"></p>
+        <div class="modal-nav">
+          <button type="button" id="previous-memory" aria-label="Previous memory">← <span>Previous</span></button>
+          <span id="modal-counter"></span>
+          <button type="button" id="next-memory" aria-label="Next memory"><span>Next</span> →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
