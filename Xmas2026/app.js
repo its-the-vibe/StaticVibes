@@ -105,9 +105,9 @@ function renderTree() {
       const icon = document.createElement("span");
       icon.className = "lock-icon";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "✧";
+      icon.textContent = "🔒";
       const date = document.createElement("span");
-      date.textContent = memory.date.slice(5).replace("-", "/");
+      date.textContent = `${memory.date.slice(5).replace("-", "/")}/${memory.date.slice(2, 4)}`;
       button.append(icon, date);
       button.addEventListener("click", () => setStatus(`This memory unlocks on ${formatDate(memory)}.`));
     } else {

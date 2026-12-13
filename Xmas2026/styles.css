@@ -53,6 +53,8 @@ body.viewing .tree-wrap { transform: scale(1.05); filter: brightness(.7); }
 .ornament::before { content: ""; position: absolute; width: 18%; height: 12%; left: 41%; top: -12%; border-radius: 3px 3px 0 0; background: var(--rim); box-shadow: 0 -5px 0 -3px var(--rim); }
 .ornament::after { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: linear-gradient(135deg, #fff9, transparent 35%, transparent 65%, #fff3); pointer-events: none; }
 .ornament:hover, .ornament:focus-visible { scale: 1.13; box-shadow: 0 0 22px #f4d38b99, 0 5px 13px #061b1bb3; z-index: 2; }
+.ornament:hover { transform-origin: 50% -10%; animation: sway 1.5s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
 .ornament img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 .ornament.silver-globe { --rim: #c9d4d2; background: #a1b3b1; }
 .ornament.frosted-globe { --rim: #d9e3d8; background: #b5c9c1; }
@@ -90,7 +92,7 @@ dialog[open] { animation: appear .3s ease both; }
 .modal-card { display: grid; grid-template-columns: 1.1fr 1fr; position: relative; }
 .close-button { position: absolute; z-index: 1; top: 14px; right: 16px; width: 38px; height: 38px; border: 1px solid #ffffff50; border-radius: 50%; background: #172a2dcc; color: white; font-size: 26px; line-height: 1; }
 .modal-image-wrap { min-height: 420px; background: #253e3b; }
-.modal-image-wrap img { display: block; width: 100%; height: 100%; min-height: 420px; max-height: 70vh; object-fit: cover; }
+.modal-image-wrap img { display: block; width: 100%; height: 100%; min-height: 420px; max-height: 70vh; object-fit: contain; }
 .modal-content { padding: 65px 38px 35px; display: flex; flex-direction: column; }
 .modal-date { margin: 0 0 20px; }
 .modal-content h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; margin: 0; }
