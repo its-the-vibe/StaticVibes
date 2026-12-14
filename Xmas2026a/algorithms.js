@@ -37,7 +37,7 @@ export function createTree(seed, mode, density) {
         y, angle: y * 42 + (random() - 0.5) * 1.15,
         radius: y * (0.33 + random() * 0.12),
         size: 0.6 + random() * 1.8, phase: random() * Math.PI * 2,
-        color: Math.floor(random() * 4), index,
+        color: clamp(Math.floor((1 - y) * 4 + random() - 0.5), 0, 3), index,
       };
     });
   }
@@ -91,7 +91,7 @@ export function createTree(seed, mode, density) {
           });
         }
       }
-      if (random() < 0.33) ornaments.push({ x: endX, y: endY, color: Math.floor(random() * 4), phase: random() * 6, size: 0.002 + random() * 0.0025 });
+      if (random() < 0.33) ornaments.push({ x: endX, y: endY, color: Math.floor(random() * 4), phase: random() * 6, size: 0.002 + random() * 0.0025, visibility: random() });
       return;
     }
     const spread = 0.47 + random() * 0.22;
@@ -172,7 +172,7 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
     }
     ctx.globalAlpha = 1;
     for (const ornament of tree.ornaments) {
-      if (growth < 1 - ornament.y + 0.12) continue;
+      if (growth < 1 - ornament.y + 0.12 || ornament.visibility > 0.3 + glow * 0.14) continue;
       const twinkle = 0.55 + 0.45 * Math.sin(time * 0.002 + ornament.phase) ** 2;
       ctx.fillStyle = palette.lights[ornament.color];
       ctx.globalAlpha = clamp(twinkle * (0.45 + glow * 0.17) + sparkle(ornament.x, ornament.y), 0, 1);
@@ -217,6 +217,7 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
   if (mode !== 'fractal' || growth > 0.96) {
-    star(ctx, bend(0.015), 0.005, 0.018, palette.lights[0], 0.012 * glow);
+    const twinkle = 0.85 + 0.15 * Math.sin(time * 0.002) ** 2;
+    star(ctx, bend(0.015), 0.005, 0.018 * twinkle, palette.lights[0], 0.012 * glow * twinkle);
   }
 }
