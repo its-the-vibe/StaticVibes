@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071611">
+  <meta name="description" content="Grow a little wonder: a generative Christmas tree made just for you.">
+  <title>Evergreen — A little tree, just for you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="An animated generative Christmas tree"></canvas>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Evergreen home"><span class="brand-mark">✳</span> EVERGREEN <span class="brand-year">/ 2026</span></a>
+      <span class="masthead-note"><span class="status-dot"></span> A LITTLE INTERACTIVE EXPERIMENT</span>
+      <button class="panel-toggle" id="panel-toggle" type="button" aria-controls="controls" aria-expanded="true"><span>✦</span> <span id="toggle-label">Customize</span></button>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A MOMENT OF WINTER MAGIC</div>
+        <h1>Make a little<br><em>wonder.</em></h1>
+        <p>A tree that’s yours alone.<br>Dream it up, watch it grow, pass it on.</p>
+        <div class="intro-hint"><span>✳</span> MOVE YOUR CURSOR TO MAKE A LITTLE WIND</div>
+      </div>
+
+      <aside class="control-panel" id="controls" aria-label="Tree customization">
+        <div class="panel-heading">
+          <div><div class="eyebrow">THE TREE STUDIO</div><h2>Make it yours<span>.</span></h2></div>
+          <span class="panel-symbol" aria-hidden="true">✳</span>
+        </div>
+        <p class="panel-description">A few little details, infinite possibilities.</p>
+        <div class="divider"></div>
+        <label class="field-label" for="mode">TREE STYLE <span>01</span></label>
+        <div class="select-wrap"><select id="mode">
+          <option value="fractal">Fractal Pine</option>
+          <option value="spiral">Particle Spiral</option>
+          <option value="origami">Low-Poly Origami</option>
+        </select></div>
+        <label class="field-label" for="palette">COLOR STORY <span>02</span></label>
+        <div class="select-wrap"><select id="palette">
+          <option value="classic">Classic Pine &amp; Gold</option>
+          <option value="frozen">Frozen Aurora</option>
+          <option value="cyberpunk">Cyberpunk Neon</option>
+          <option value="mono">Monochrome Ink</option>
+        </select></div>
+        <div class="palette-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><span>YOUR PALETTE</span></div>
+        <div class="divider"></div>
+        <div class="slider-label"><label for="density">Density <span>/ complexity</span></label><output id="density-value" for="density"></output></div>
+        <input id="density" type="range" min="1" max="5" step="1" value="3">
+        <div class="slider-label"><label for="wind">Wind <span>/ motion speed</span></label><output id="wind-value" for="wind"></output></div>
+        <input id="wind" type="range" min="0" max="5" step="1" value="2">
+        <div class="slider-label"><label for="glow">Ornament <span>/ glow</span></label><output id="glow-value" for="glow"></output></div>
+        <input id="glow" type="range" min="0" max="5" step="1" value="3">
+        <div class="snow-row"><label for="snow"><span class="snow-icon">❄</span> Falling snow</label><input id="snow" type="checkbox" checked role="switch"></div>
+        <div class="divider"></div>
+        <button class="primary-button" id="grow" type="button"><span>✳</span> Grow a new tree <span>↗</span></button>
+        <button class="secondary-button" id="save" type="button"><span>↓</span> Save postcard <span>PNG</span></button>
+        <label class="greeting-label" for="greeting">POSTCARD GREETING <span>OPTIONAL</span></label>
+        <input id="greeting" type="text" maxlength="60" placeholder="A little winter magic">
+        <p class="panel-footer">Made with a little magic <span>✦</span> Shared with love</p>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div><span class="footer-label">YOUR UNIQUE TREE</span><strong id="seed-display"></strong></div>
+      <div class="footer-center"><span></span> EACH TREE TELLS A DIFFERENT STORY <span></span></div>
+      <div class="footer-right">A LITTLE JOY, GENERATED <span>✳</span></div>
+    </footer>
+  </div>
+  <div class="keyboard-hint">PRESS <kbd>SPACE</kbd> TO GROW &nbsp;·&nbsp; <kbd>H</kbd> TO HIDE CONTROLS</div>
+</body>
+</html>
