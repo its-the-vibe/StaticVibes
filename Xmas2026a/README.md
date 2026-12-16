@@ -1,4 +1,4 @@
-# Evergreen
+# Xmas 2026
 
 A little generative Christmas tree studio, made with Canvas 2D and vanilla JavaScript. Grow a recursive **Fractal Pine**, a luminous **Particle Spiral**, or a faceted **Low-Poly Origami** tree. Move your pointer to stir the branches or particles, and click or tap to make the lights sparkle.
 

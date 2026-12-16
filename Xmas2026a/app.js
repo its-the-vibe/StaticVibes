@@ -165,7 +165,7 @@ function render(ctx, w, h, scale, now, postcard = false) {
     if (state.greeting) ctx.fillText(state.greeting, padding, h - padding - 21, w - padding * 2);
     ctx.globalAlpha = 0.7;
     ctx.font = `${Math.max(10, Math.min(13, w * 0.014))}px sans-serif`;
-    ctx.fillText(`EVERGREEN · ${state.seed}`, padding, h - padding, w - padding * 2);
+    ctx.fillText(`Merry Xmas · ${state.seed}`, padding, h - padding, w - padding * 2);
     ctx.globalAlpha = 1;
   }
 }
@@ -194,7 +194,7 @@ function savePostcard() {
   output.height = Math.round(height * scale);
   render(output.getContext('2d'), width, height, scale, lastFrame, true);
   const link = document.createElement('a');
-  link.download = `evergreen-${state.seed.replace(/[^a-z0-9_-]/gi, '-').slice(0, 50)}.png`;
+  link.download = `xmas-2026-${state.seed.replace(/[^a-z0-9_-]/gi, '-').slice(0, 50)}.png`;
   link.href = output.toDataURL('image/png');
   link.click();
 }
