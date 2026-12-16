@@ -1,6 +1,6 @@
 # Xmas 2026
 
-A little generative Christmas tree studio, made with Canvas 2D and vanilla JavaScript. Grow a recursive **Fractal Pine**, a luminous **Particle Spiral**, or a faceted **Low-Poly Origami** tree. Move your pointer to stir the branches or particles, and click or tap to make the lights sparkle.
+A little generative Christmas tree studio, made with Canvas 2D and vanilla JavaScript. Grow a luminous **Particle Spiral** tree. Move your pointer to stir the particles, and click or tap to make the lights sparkle.
 
 Choose a palette, adjust the sliders, and toggle snowfall in the studio. **Grow a new tree** (or press Space) creates a new seed; press **H** to show or hide the studio. Save a high-resolution PNG postcard with an optional greeting and seed watermark.
 
@@ -9,10 +9,10 @@ Choose a palette, adjust the sliders, and toggle snowfall in the studio. **Grow 
 The URL hash contains the tree's state, so copy the address to share it. For example:
 
 ```
-#seed=2026&mode=fractal&palette=classic&density=3&wind=2&glow=3&snow=1
+#seed=2026&mode=spiral&palette=classic&density=3&wind=2&glow=3&snow=1
 ```
 
-`seed` accepts numbers or text. `mode` is `fractal`, `spiral`, or `origami`; `palette` is `classic`, `frozen`, `cyberpunk`, or `mono`. `density` ranges from 1–5, `wind` and `glow` from 0–5, and `snow` is `1` or `0`. An optional `greeting` is included in the hash when entered. The generated geometry is deterministic; animation and pointer interaction vary with time and input.
+`seed` accepts numbers or text. `mode` is always `spiral`; legacy links with `fractal` or `origami` modes also open as spiral trees, preserving their other settings. `palette` is `classic`, `frozen`, `cyberpunk`, or `mono`. `density` ranges from 1–5, `wind` and `glow` from 0–5, and `snow` is `1` or `0`. An optional `greeting` is included in the hash when entered. The generated geometry is deterministic; animation and pointer interaction vary with time and input.
 
 ## Run and deploy
 
