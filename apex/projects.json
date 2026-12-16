@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "name": "Xmas 2026",
+      "description": "Celebrate Christmas 2026 with festive cheer!",
+      "url": "Xmas2026a/",
+      "hide": false,
+      "subdomain": "xmas2026"
+    },
+    {
       "name": "CatSlop",
       "description": "AI generated cat pics! 😺",
       "url": "catslop/",
