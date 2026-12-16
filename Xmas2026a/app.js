@@ -5,9 +5,8 @@ const canvas = document.querySelector('#scene');
 const context = canvas.getContext('2d');
 const panel = document.querySelector('#controls');
 const toggle = document.querySelector('#panel-toggle');
-const fields = Object.fromEntries(['mode', 'palette', 'density', 'wind', 'glow', 'snow', 'greeting'].map(id => [id, document.getElementById(id)]));
-const defaults = { seed: '2026', mode: 'fractal', palette: 'classic', density: 3, wind: 2, glow: 3, snow: true, greeting: '' };
-const modes = ['fractal', 'spiral', 'origami'];
+const fields = Object.fromEntries(['palette', 'density', 'wind', 'glow', 'snow', 'greeting'].map(id => [id, document.getElementById(id)]));
+const defaults = { seed: '2026', mode: 'spiral', palette: 'classic', density: 3, wind: 2, glow: 3, snow: true, greeting: '' };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let state;
 let tree;
@@ -32,12 +31,11 @@ function readState() {
     return Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : defaults[name];
   };
   const seed = params.get('seed');
-  const mode = params.get('mode');
   const palette = params.get('palette');
   const snow = params.get('snow');
   return {
     seed: seed ? seed.slice(0, 100) : defaults.seed,
-    mode: modes.includes(mode) ? mode : defaults.mode,
+    mode: defaults.mode,
     palette: Object.hasOwn(palettes, palette) ? palette : defaults.palette,
     density: number('density', 1, 5),
     wind: number('wind', 0, 5),
@@ -202,7 +200,7 @@ function savePostcard() {
 for (const [name, field] of Object.entries(fields)) {
   field.addEventListener(name === 'greeting' || field.type === 'range' ? 'input' : 'change', () => {
     state[name] = field.type === 'checkbox' ? field.checked : field.type === 'range' ? Number(field.value) : field.value;
-    if (name === 'mode' || name === 'density') regenerate();
+    if (name === 'density') regenerate();
     syncControls();
     syncHash();
   });
