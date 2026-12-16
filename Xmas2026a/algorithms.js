@@ -31,7 +31,7 @@ export function createTree(seed, mode, density) {
   const random = mulberry32(seed);
   if (mode === 'spiral') {
     const count = Math.round(1500 + (density - 1) * 375);
-    return Array.from({ length: count }, (_, index) => {
+    const particles = Array.from({ length: count }, (_, index) => {
       const y = 0.035 + random() * 0.94;
       return {
         y, angle: y * 42 + (random() - 0.5) * 1.15,
@@ -40,6 +40,16 @@ export function createTree(seed, mode, density) {
         color: clamp(Math.floor((1 - y) * 4 + random() - 0.5), 0, 3), index,
       };
     });
+    particles.ornaments = Array.from({ length: 28 }, () => {
+      const y = 0.12 + random() * 0.76;
+      return {
+        y, angle: y * 42 + (random() - 0.5) * 1.15,
+        radius: y * (0.33 + random() * 0.12),
+        size: 0.005 + random() * 0.003,
+        phase: random() * Math.PI * 2, color: Math.floor(random() * 4),
+      };
+    });
+    return particles;
   }
   if (mode === 'origami') {
     const rows = 8 + density;
@@ -195,6 +205,21 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
       ctx.beginPath();
       ctx.arc(particle.x + bend(particle.y), particle.y, (particle.size * (0.55 + depth * 0.7) + glow * 0.08) / 900, 0, Math.PI * 2);
       ctx.fill();
+    }
+    if (state.ornaments) {
+      for (const ornament of tree.ornaments) {
+        const angle = ornament.angle + rotation + interaction.wind * (1 - ornament.y) * 0.35;
+        const depth = (Math.sin(angle) + 1) / 2;
+        const x = Math.cos(angle) * ornament.radius;
+        const twinkle = 0.65 + 0.35 * Math.sin(time * 0.002 + ornament.phase) ** 2;
+        ctx.fillStyle = palette.lights[ornament.color];
+        ctx.globalAlpha = clamp((0.65 + depth * 0.35) * twinkle + sparkle(x, ornament.y), 0, 1);
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = glow * 0.004;
+        ctx.beginPath();
+        ctx.arc(x + bend(ornament.y), ornament.y, ornament.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   } else {
     for (const facet of tree) {

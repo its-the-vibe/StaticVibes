@@ -5,8 +5,8 @@ const canvas = document.querySelector('#scene');
 const context = canvas.getContext('2d');
 const panel = document.querySelector('#controls');
 const toggle = document.querySelector('#panel-toggle');
-const fields = Object.fromEntries(['palette', 'density', 'wind', 'glow', 'snow', 'greeting'].map(id => [id, document.getElementById(id)]));
-const defaults = { seed: '2026', mode: 'spiral', palette: 'classic', density: 3, wind: 2, glow: 3, snow: true, greeting: '' };
+const fields = Object.fromEntries(['palette', 'density', 'wind', 'glow', 'snow', 'ornaments', 'greeting'].map(id => [id, document.getElementById(id)]));
+const defaults = { seed: '2026', mode: 'spiral', palette: 'classic', density: 3, wind: 2, glow: 3, snow: true, ornaments: true, greeting: '' };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let state;
 let tree;
@@ -33,6 +33,7 @@ function readState() {
   const seed = params.get('seed');
   const palette = params.get('palette');
   const snow = params.get('snow');
+  const ornaments = params.get('ornaments');
   return {
     seed: seed ? seed.slice(0, 100) : defaults.seed,
     mode: defaults.mode,
@@ -41,6 +42,7 @@ function readState() {
     wind: number('wind', 0, 5),
     glow: number('glow', 0, 5),
     snow: snow === '0' ? false : snow === '1' ? true : defaults.snow,
+    ornaments: ornaments === '0' ? false : ornaments === '1' ? true : defaults.ornaments,
     greeting: (params.get('greeting') || '').slice(0, 60),
   };
 }
@@ -49,7 +51,7 @@ function syncHash() {
   const params = new URLSearchParams({
     seed: state.seed, mode: state.mode, palette: state.palette,
     density: state.density, wind: state.wind, glow: state.glow,
-    snow: state.snow ? '1' : '0',
+    snow: state.snow ? '1' : '0', ornaments: state.ornaments ? '1' : '0',
   });
   if (state.greeting) params.set('greeting', state.greeting);
   history.replaceState(null, '', `${location.pathname}${location.search}#${params}`);
@@ -57,7 +59,7 @@ function syncHash() {
 
 function syncControls() {
   for (const [name, field] of Object.entries(fields)) {
-    if (name === 'snow') field.checked = state.snow;
+    if (field.type === 'checkbox') field.checked = state[name];
     else field.value = state[name];
   }
   for (const name of ['density', 'wind', 'glow']) {
