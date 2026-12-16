@@ -36,7 +36,7 @@ export function createTree(seed, mode, density) {
       return {
         y, angle: y * 42 + (random() - 0.5) * 1.15,
         radius: y * (0.33 + random() * 0.12),
-        size: 0.6 + random() * 1.8, phase: random() * Math.PI * 2,
+        size: 0.4 + random() * 2.2, phase: random() * Math.PI * 2,
         color: clamp(Math.floor((1 - y) * 4 + random() - 0.5), 0, 3), index,
       };
     });
@@ -45,7 +45,7 @@ export function createTree(seed, mode, density) {
       return {
         y, angle: y * 42 + (random() - 0.5) * 1.15,
         radius: y * (0.33 + random() * 0.12),
-        size: 0.005 + random() * 0.003,
+        size: 0.004 + random() * 0.005,
         phase: random() * Math.PI * 2, color: Math.floor(random() * 4),
       };
     });
@@ -201,7 +201,8 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
     for (const particle of particles) {
       const depth = (particle.z + 1) / 2;
       ctx.fillStyle = palette.lights[particle.color];
-      ctx.globalAlpha = clamp((0.2 + depth * 0.65) * (0.65 + 0.35 * Math.sin(time * 0.002 + particle.phase) ** 2) + sparkle(particle.x, particle.y), 0, 1);
+      const twinkle = state.flashingLights ? 0.35 + 0.65 * Math.sin(time * 0.002 + particle.phase) ** 2 : 1;
+      ctx.globalAlpha = clamp((0.2 + depth * 0.65) * twinkle + sparkle(particle.x, particle.y), 0, 1);
       ctx.beginPath();
       ctx.arc(particle.x + bend(particle.y), particle.y, (particle.size * (0.55 + depth * 0.7) + glow * 0.08) / 900, 0, Math.PI * 2);
       ctx.fill();
@@ -211,7 +212,7 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
         const angle = ornament.angle + rotation + interaction.wind * (1 - ornament.y) * 0.35;
         const depth = (Math.sin(angle) + 1) / 2;
         const x = Math.cos(angle) * ornament.radius;
-        const twinkle = 0.65 + 0.35 * Math.sin(time * 0.002 + ornament.phase) ** 2;
+        const twinkle = state.flashingLights ? 0.35 + 0.65 * Math.sin(time * 0.002 + ornament.phase) ** 2 : 1;
         ctx.fillStyle = palette.lights[ornament.color];
         ctx.globalAlpha = clamp((0.65 + depth * 0.35) * twinkle + sparkle(x, ornament.y), 0, 1);
         ctx.shadowColor = ctx.fillStyle;
@@ -242,7 +243,7 @@ export function drawTree(ctx, tree, state, time, growth, interaction) {
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
   if (mode !== 'fractal' || growth > 0.96) {
-    const twinkle = 0.85 + 0.15 * Math.sin(time * 0.002) ** 2;
+    const twinkle = state.flashingLights ? 0.85 + 0.15 * Math.sin(time * 0.002) ** 2 : 1;
     star(ctx, bend(0.015), 0.005, 0.018 * twinkle, palette.lights[0], 0.012 * glow * twinkle);
   }
 }
