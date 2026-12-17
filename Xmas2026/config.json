@@ -1,0 +1,81 @@
+{
+  "treeTitle": "Our year, all aglow.",
+  "subtitle": "A little tree full of the moments that made the year. Come wander through our 2026 highlights.",
+  "theme": "warm-classic",
+  "unlockByDate": false,
+  "snowfall": true,
+  "ornaments": [
+    {
+      "id": "winter-walk",
+      "date": "2026-01-18",
+      "title": "A winter morning",
+      "caption": "Crisp air, fresh snow, and nowhere we needed to be.",
+      "imageUrl": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1200&auto=format&fit=crop",
+      "style": "silver-globe"
+    },
+    {
+      "id": "slow-sunday",
+      "date": "2026-02-22",
+      "title": "A slower kind of Sunday",
+      "caption": "Coffee, good company, and a morning that lasted just long enough.",
+      "imageUrl": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop",
+      "style": "gold-globe"
+    },
+    {
+      "id": "spring-blooms",
+      "date": "2026-04-09",
+      "title": "When spring arrived",
+      "caption": "The first blooms reminded us to stop and look around.",
+      "imageUrl": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&auto=format&fit=crop",
+      "style": "frosted-globe"
+    },
+    {
+      "id": "coast-road",
+      "date": "2026-05-24",
+      "title": "The long way to the coast",
+      "caption": "Windows down, the sea ahead, and our favorite songs on repeat.",
+      "imageUrl": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=1200&auto=format&fit=crop",
+      "style": "gold-globe"
+    },
+    {
+      "id": "summer-table",
+      "date": "2026-07-12",
+      "title": "Around the summer table",
+      "caption": "One of those evenings filled with good food and even better stories.",
+      "imageUrl": "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200&auto=format&fit=crop",
+      "style": "silver-globe"
+    },
+    {
+      "id": "mountain-days",
+      "date": "2026-08-16",
+      "title": "Up in the mountains",
+      "caption": "A little climb, a big view, and a moment worth keeping.",
+      "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop",
+      "style": "gold-globe"
+    },
+    {
+      "id": "autumn-afternoon",
+      "date": "2026-10-11",
+      "title": "An autumn afternoon",
+      "caption": "Golden leaves underfoot and the first hint of colder days.",
+      "imageUrl": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1200&auto=format&fit=crop",
+      "style": "frosted-globe"
+    },
+    {
+      "id": "home-for-holidays",
+      "date": "2026-12-06",
+      "title": "Home for the holidays",
+      "caption": "The lights went up, the candles were lit, and home felt extra cozy.",
+      "imageUrl": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&auto=format&fit=crop",
+      "style": "gold-globe"
+    },
+    {
+      "id": "our-brightest-moment",
+      "date": "2026-12-12",
+      "title": "Our brightest moment",
+      "caption": "Here's to the people and little moments that made this year shine.",
+      "imageUrl": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&auto=format&fit=crop",
+      "style": "top-star"
+    }
+  ]
+}
